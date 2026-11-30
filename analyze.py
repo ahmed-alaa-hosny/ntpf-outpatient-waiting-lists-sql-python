@@ -1,3 +1,4 @@
+import matplotlib; matplotlib.rcParams["svg.fonttype"]="none"
 """Make two charts from ntpf.db (run load_data.py first). Needs: matplotlib. Output: chart1_*.png, chart2_*.png"""
 import sqlite3
 import matplotlib; matplotlib.use("Agg")
@@ -16,7 +17,7 @@ ax.set_ylim(0, max(vals) * 1.3); ax.set_ylabel("% of adult outpatients waiting 1
 ax.set_title("Adult outpatients waiting 12+ months, Ireland, 2026", loc="left", fontweight="bold")
 ax.spines[["top", "right"]].set_visible(False); ax.grid(axis="y", alpha=.3)
 fig.text(0.01, 0.01, "Source: NTPF Open Data, OP Waiting List by Hospital 2026. Month-end snapshots. Axis starts at 0.", fontsize=7, color="#555")
-fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig("chart1_national_share.png", dpi=150); plt.close(fig)
+fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig("chart1_national_share.png", dpi=150); fig.savefig("chart1_national_share.svg"); plt.close(fig)
 
 # Chart 2: top 10 hospitals by 12+ month share, latest snapshot, lists of 1,000+ adults.
 rows = con.execute("""SELECT hospital, 100.0*(m12_18+m18_plus)/total, total FROM op_hospital
@@ -31,5 +32,5 @@ ax.set_xlim(0, max(shares) * 1.25); ax.set_xlabel("% of adult outpatients waitin
 fig.suptitle(f"Hospitals with the highest 12+ month share, adults, {latest}", x=0.01, ha="left", fontweight="bold", fontsize=12)
 ax.spines[["top", "right"]].set_visible(False)
 fig.text(0.01, 0.01, "Source: NTPF Open Data. Hospitals with 1,000+ adults waiting only. n = adults waiting. Counts are lists, not activity.", fontsize=7, color="#555")
-fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig("chart2_top_hospitals.png", dpi=150); plt.close(fig)
+fig.tight_layout(rect=(0, 0.03, 1, 0.95)); fig.savefig("chart2_top_hospitals.png", dpi=150); fig.savefig("chart2_top_hospitals.svg"); plt.close(fig)
 print("charts written")

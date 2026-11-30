@@ -10,6 +10,7 @@ The data counts people on outpatient lists at each month-end. NTPF does not publ
 - `queries.sql`: commented SQL. Q1 month-over-month change (LAG window function), Q2 hospital vs specialty reconciliation, Q3 duplicate, band-sum and Small Volume checks, Q4 top hospitals by 12+ month share (RANK).
 - `analyze.py`: two charts with matplotlib.
 - `OP_by_*.csv`: the source CSVs as downloaded from NTPF.
+- `chart1_national_share.svg`, `chart2_top_hospitals.svg`: the charts below.
 
 ## Run
 `python load_data.py && sqlite3 ntpf.db < queries.sql && python analyze.py` (Python 3, matplotlib).
@@ -23,3 +24,8 @@ The data counts people on outpatient lists at each month-end. NTPF does not publ
 - The January 2026 specialty snapshot has 28 adult/child specialty names repeated (two rows each, e.g. two Breast Surgery rows). Not used for any statement above except the January total, which still reconciles to the hospital file (0 difference); the cause is not stated in the file.
 - One child row (Tipperary University Hospital, 28 May) has bands that differ from its total by 2. No adult row differs by more than 1.
 - Shares on small lists swing widely, so Q4 and chart 2 only include hospitals with 1,000+ adults waiting.
+
+## Charts
+![National share waiting 12+ months](chart1_national_share.svg)
+
+![Top hospitals by 12+ month share](chart2_top_hospitals.svg)

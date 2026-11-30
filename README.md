@@ -29,3 +29,5 @@ The data counts people on outpatient lists at each month-end. NTPF does not publ
 ![National share waiting 12+ months](chart1_national_share.svg)
 
 ![Top hospitals by 12+ month share](chart2_top_hospitals.svg)
+
+Charts are drawn by `make_dark_chart.py` with the shared dark theme in `theme.py`.
